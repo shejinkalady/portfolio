@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mohammed Shejin K | Full Stack Developer Portfolio</title>
+  <meta name="description" content="Portfolio of Mohammed Shejin K, a passionate Full Stack Developer specializing in mobile app development (Flutter), backend systems (Node.js), and Data Analytics.">
+  
+  <!-- Modern Typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Fixed 3D Viewport Backdrop -->
+  <div id="viewport">
+    <div class="scene active" id="scene-hero" style="background-image: url('images/portrait_cyber_user.jpg');">
+      <div class="glow-overlay"></div>
+    </div>
+    <div class="scene" id="scene-about" style="background-image: url('images/portrait_desk_clear.jpg');">
+      <div class="glow-overlay"></div>
+    </div>
+    <div class="scene" id="scene-skills" style="background-image: url('images/skills_bg.png');">
+      <div class="glow-overlay"></div>
+    </div>
+    <div class="scene" id="scene-projects" style="background-image: url('images/projects_bg.png');">
+      <div class="glow-overlay green-hue"></div>
+    </div>
+    <div class="scene" id="scene-contact" style="background-image: url('images/contact_bg.png');">
+      <div class="glow-overlay"></div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
+  <!-- Navigation indicator dots -->
+  <nav id="section-nav" aria-label="Portfolio Sections">
+    <ul>
+      <li><a href="#hero" class="active" data-index="0" aria-label="Hero Section"><span></span></a></li>
+      <li><a href="#about" data-index="1" aria-label="About Section"><span></span></a></li>
+      <li><a href="#skills" data-index="2" aria-label="Skills Section"><span></span></a></li>
+      <li><a href="#projects" data-index="3" aria-label="Projects Section"><span></span></a></li>
+      <li><a href="#contact" data-index="4" aria-label="Contact Section"><span></span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Interactive Overlays -->
+  <main id="overlay-content">
+    
+    <!-- Hero Section (Scroll 0% - 20%) -->
+    <section id="hero" class="overlay-section active">
+      <!-- Visual Mode Card -->
+      <div class="hero-container 3d-card-wrapper">
+        <h1 id="hero-title">Mohammed Shejin K</h1>
+        <p class="subtitle" id="hero-subtitle">Full Stack &amp; Mobile Engineer</p>
+        <p class="tagline">Crafting cross-platform mobile experiences, robust server-side APIs, and analytics solutions.</p>
+        <button class="action-btn terminal-trigger-btn" id="btn-open-terminal" aria-label="Initialize Terminal">
+          <span class="btn-glow"></span>
+          <svg class="terminal-btn-icon" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" style="margin-right: 8px; vertical-align: middle;">
+            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-9 12H5v-2h6v2zm8-4H5V6h14v6z"/>
+          </svg>
+          Initialize Terminal
+        </button>
+        <div class="scroll-hint">
+          <span class="mouse-icon">
+            <span class="scroll-wheel"></span>
+          </span>
+          <span class="hint-text">Scroll to Explore Workspace</span>
+        </div>
+      </div>
+
+      <!-- Terminal Console (Hidden by default, styled beautifully) -->
+      <div class="terminal-container glass-card 3d-card-wrapper" id="hero-terminal" style="display: none;">
+        <div class="terminal-header">
+          <div class="dots">
+            <span class="red"></span>
+            <span class="yellow"></span>
+            <span class="green"></span>
+          </div>
+          <div class="terminal-title">Holographic Workspace Terminal v2.4</div>
+          <button class="terminal-close-btn" id="btn-close-terminal" aria-label="Close Terminal">&times;</button>
+        </div>
+        <div class="terminal-body" id="terminal-body-console">
+          <div class="terminal-output" id="terminal-output-log">
+            <div class="system-line">// SYSTEM BOOT: SUCCESSFUL</div>
+            <div class="system-line">// INITIALIZING NEURAL WORKSPACE LINK...</div>
+            <div class="system-line">// USER SPEC: Mohammed Shejin K - Full Stack &amp; Mobile Engineer</div>
+            <div class="system-line">Welcome. Type <span class="cmd-highlight">'help'</span> for a list of available endpoints.</div>
+          </div>
+          <div class="terminal-input-line">
+            <span class="prompt-symbol">&gt;_</span>
+            <input type="text" id="terminal-text-input" placeholder="Type command (e.g. about, skills, projects, contact)..." autocomplete="off" spellcheck="false">
+          </div>
+        </div>
+        <!-- Quick command chips for mobile users or quick clicks -->
+        <div class="terminal-chips">
+          <button class="chip-btn" data-cmd="about">about</button>
+          <button class="chip-btn" data-cmd="skills">skills</button>
+          <button class="chip-btn" data-cmd="projects">projects</button>
+          <button class="chip-btn" data-cmd="contact">contact</button>
+          <button class="chip-btn" data-cmd="clear">clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section (Scroll 20% - 40%) -->
+    <section id="about" class="overlay-section">
+      <div class="about-grid">
+        <div class="about-card glass-card" id="about-card-1">
+          <div class="card-glow"></div>
+          <span class="card-badge">01 // Profile</span>
+          <h2>Passionate Full Stack Developer</h2>
+          <p>I focus on building seamless user experiences on mobile and robust, scalable server-side systems on the backend. I love bridging the gap between functional logic and gorgeous design.</p>
+        </div>
+        
+        <div class="about-card glass-card" id="about-card-2">
+          <div class="card-glow"></div>
+          <span class="card-badge">02 // Stack</span>
+          <h2>Flutter &amp; Node.js Specialization</h2>
+          <p>Crafting production-ready cross-platform mobile apps using Flutter (with BLoC and Provider state management) and designing high-throughput REST &amp; GraphQL APIs in Node.js.</p>
+        </div>
+        
+        <div class="about-card glass-card" id="about-card-3">
+          <div class="card-glow"></div>
+          <span class="card-badge">03 // Analytics</span>
+          <h2>Data Analytics Insights</h2>
+          <p>Leveraging Python, Pandas, NumPy, and data visualizations to interpret trends from application telemetry, helping build smarter, data-driven systems.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section (Scroll 40% - 60%) -->
+    <section id="skills" class="overlay-section">
+      <div class="skills-layout">
+        <div class="skills-info-panel glass-card">
+          <span class="card-badge">03 // Skillset</span>
+          <h2>Core Capabilities</h2>
+          <p>My technical decisions are backed by data. Here is the spectrum of technologies I leverage daily:</p>
+          
+          <div class="skills-category-group">
+            <h3>Core Engineering</h3>
+            <div class="skills-chips">
+              <span>Flutter</span>
+              <span>Node.js</span>
+              <span>Mobile Dev</span>
+              <span>Backend Dev</span>
+              <span>API Design</span>
+              <span>NoSQL / SQL</span>
+            </div>
+          </div>
+
+          <div class="skills-category-group">
+            <h3>Data Analytics</h3>
+            <div class="skills-chips">
+              <span>Python</span>
+              <span>Pandas / NumPy</span>
+              <span>Data Visualization</span>
+              <span>Trend Interpretation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D Orbiting Tech Sphere Container -->
+        <div class="skills-orbit-container" id="orbit-container">
+          <div class="orbit-center-glow"></div>
+          
+          <!-- Orbiting tech nodes (3D transformed via JS) -->
+          <div class="orbit-node" data-index="0" data-label="Flutter">
+            <svg class="tech-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M14.33 0L0 14.33L4.33 18.66L23 0H14.33ZM23 11L18.67 6.67L9.33 16L13.66 20.33L23 11Z"/>
+            </svg>
+          </div>
+          <div class="orbit-node" data-index="1" data-label="Node.js">
+            <svg class="tech-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2L2 7.7v10.6L12 22l10-5.7V7.7L12 2zm-1.8 14.8h-1.5v-5.6h1.5v5.6zm.7-7.2c-.4 0-.8-.3-.8-.8s.4-.8.8-.8.8.3.8.8-.4.8-.8.8zm7.3 7.2h-1.5v-3.2c0-1.2-.5-1.8-1.4-1.8-.8 0-1.3.5-1.3 1.5v3.5h-1.5v-5.6h1.5v.8c.4-.6 1-.9 1.8-.9 1.5 0 2.4 1 2.4 2.6v3.1z"/>
+            </svg>
+          </div>
+          <div class="orbit-node" data-index="2" data-label="Python">
+            <svg class="tech-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.9 1a5.6 5.6 0 00-4.9 3.1c-.2.5-.2 1.1-.2 1.7h5.1V7c0 .6.4 1 1 1h4.1a2 2 0 012 2v2.1c0 1.2-1 2-2.1 2h-1.5a1.5 1.5 0 01-1.6-1.5V11a2.5 2.5 0 00-2.5-2.5H8.7V7c0-2 1.6-3.6 3.6-3.6h2.5c.8 0 1.5.3 2 .8L18 3.1A5.6 5.6 0 0012 1h-.1zM8 9.5c0-.6.4-1 1-1h1.5a1.5 1.5 0 011.6 1.5v1.5a2.5 2.5 0 002.5 2.5h2.6v1.5c0 2-1.6 3.6-3.6 3.6h-2.5c-.8 0-1.5-.3-2-.8l-1.2 1.1a5.6 5.6 0 004.9 3.1h.1a5.6 5.6 0 004.9-3.1c.2-.5.2-1.1.2-1.7H13v-1.1c0-.6-.4-1-1-1H7.9a2 2 0 01-2-2v-2.1c0-1.2 1-2 2.1-2h1zm0 7.8c-.4 0-.8-.3-.8-.8s.4-.8.8-.8.8.3.8.8-.4.8-.8.8z"/>
+            </svg>
+          </div>
+          <div class="orbit-node" data-index="3" data-label="Databases">
+            <svg class="tech-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2C6.5 2 2 3.8 2 6v12c0 2.2 4.5 4 10 4s10-1.8 10-4V6c0-2.2-4.5-4-10-4zm0 2c4.4 0 8 1.3 8 2s-3.6 2-8 2-8-1.3-8-2 3.6-2 8-2zm8 8c0 .7-3.6 2-8 2s-8-1.3-8-2V8.3c1.7.9 4.7 1.7 8 1.7s6.3-.8 8-1.7V12zm0 6c0 .7-3.6 2-8 2s-8-1.3-8-2v-3.7c1.7.9 4.7 1.7 8 1.7s6.3-.8 8-1.7V18z"/>
+            </svg>
+          </div>
+          <div class="orbit-node" data-index="4" data-label="Data Analytics">
+            <svg class="tech-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-9 14H7v-5h3v5zm4 0h-3V7h3v10zm4 0h-3v-7h3v7z"/>
+            </svg>
+          </div>
+          <div class="orbit-node" data-index="5" data-label="Cloud Platforms">
+            <svg class="tech-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 18H6c-2.21 0-4-1.79-4-4 0-2.05 1.53-3.76 3.56-3.97l1.07-.11.5-.95C8.08 7.14 9.94 6 12 6c2.62 0 4.88 1.86 5.39 4.43l.3 1.5 1.53.11c1.56.1 2.78 1.41 2.78 2.96 0 1.65-1.35 3-3 3z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section (Scroll 60% - 80%) -->
+    <section id="projects" class="overlay-section">
+      <div class="projects-container">
+        
+        <!-- Project 1: CGPA Calculator -->
+        <div class="project-showcase-item" id="project-cgpa">
+          <div class="project-visual-wrapper">
+            <!-- 3D Smartphone Frame Mockup -->
+            <div class="smartphone-mockup">
+              <div class="phone-screen glass-card">
+                <div class="phone-header">
+                  <span class="status-time">20:08</span>
+                  <span class="status-network">5G</span>
+                </div>
+                <div class="app-interface">
+                  <div class="app-bar">Grade Hub</div>
+                  <div class="gpa-card">
+                    <span class="gpa-title">Current CGPA</span>
+                    <span class="gpa-value" id="cgpa-number">0.00</span>
+                  </div>
+                  <div class="semester-grades">
+                    <div class="sem-row">
+                      <span>Sem 1</span>
+                      <span class="bar-chart-inline"><span class="bar" style="width: 80%;"></span>8.2</span>
+                    </div>
+                    <div class="sem-row">
+                      <span>Sem 2</span>
+                      <span class="bar-chart-inline"><span class="bar" style="width: 88%;"></span>8.9</span>
+                    </div>
+                    <div class="sem-row">
+                      <span>Sem 3</span>
+                      <span class="bar-chart-inline"><span class="bar" style="width: 95%;"></span>9.4</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="faint-math-symbols">
+              <span class="math-sym">&sum;</span>
+              <span class="math-sym">&mu;</span>
+              <span class="math-sym">A+</span>
+              <span class="math-sym">&sigma;</span>
+            </div>
+          </div>
+          <div class="project-info-panel glass-card">
+            <span class="card-badge">01 // Academic Tool</span>
+            <h2>CGPA Calculator</h2>
+            <p class="problem-statement"><strong>Problem:</strong> Manually calculating semester and cumulative GPAs is tedious and error-prone.</p>
+            <p><strong>Solution:</strong> A user-friendly Flutter mobile app allowing students to track semester grades, custom weightings, and visualize trends over time.</p>
+            <div class="project-analytics-hook">
+              <strong>Data Analytics Connection:</strong> Tracks grade distributions, predicting graduation outcomes based on historical trends.
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Client Support Portal -->
+        <div class="project-showcase-item" id="project-portal">
+          <div class="project-visual-wrapper">
+            <!-- 3D Browser Window Frame Mockup -->
+            <div class="browser-mockup">
+              <div class="browser-header">
+                <div class="dots"><span class="red"></span><span class="yellow"></span><span class="green"></span></div>
+                <div class="url-bar">support-portal.mohammed.dev</div>
+              </div>
+              <div class="browser-screen glass-card">
+                <div class="portal-sidebar">
+                  <div class="sb-item active">Tickets</div>
+                  <div class="sb-item">Agents</div>
+                  <div class="sb-item">Analytics</div>
+                </div>
+                <div class="portal-main">
+                  <div class="portal-header">Support Dashboard</div>
+                  <div class="stats-grid">
+                    <div class="stat-card">
+                      <span class="lbl">Open Tickets</span>
+                      <span class="val">12</span>
+                    </div>
+                    <div class="stat-card">
+                      <span class="lbl">Avg Speed</span>
+                      <span class="val">14m</span>
+                    </div>
+                  </div>
+                  <!-- Chat Simulation Ticker -->
+                  <div class="chat-ticker" id="chat-ticker-container">
+                    <div class="chat-bubble user">Issue with DB sync...</div>
+                    <div class="chat-bubble agent">We are checking it.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info-panel glass-card">
+            <span class="card-badge">02 // Enterprise System</span>
+            <h2>Client Support Portal</h2>
+            <p class="problem-statement"><strong>Problem:</strong> Managing client technical support queries at scale gets chaotic without prioritization and analytics.</p>
+            <p><strong>Solution:</strong> A comprehensive full-stack client portal with real-time support dashboards (Node.js and WebSockets), role-based workflows, and chat channels.</p>
+            <div class="project-analytics-hook">
+              <strong>Data Analytics Connection:</strong> Visualizes support ticket volumes and calculates resolution trends to optimize agent staffing levels.
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Guardian Sense -->
+        <div class="project-showcase-item" id="project-guardian">
+          <div class="project-visual-wrapper">
+            <!-- 3D IoT Shield console -->
+            <div class="iot-dashboard glass-card">
+              <div class="iot-header">
+                <div class="pulse-indicator"></div>
+                <span>GUARDIAN SENSE SECURITY HUB</span>
+              </div>
+              <div class="iot-grid">
+                <div class="sensor-dial sound">
+                  <div class="dial-arc"></div>
+                  <span class="sensor-val" id="val-sound">24 dB</span>
+                  <span class="sensor-lbl">SOUND</span>
+                </div>
+                <div class="sensor-dial temp">
+                  <div class="dial-arc"></div>
+                  <span class="sensor-val" id="val-temp">24°C</span>
+                  <span class="sensor-lbl">TEMP</span>
+                </div>
+                <div class="sensor-dial motion alert-trigger" id="motion-sensor-card">
+                  <div class="sensor-status alert" id="motion-status-txt">SECURE</div>
+                  <span class="sensor-lbl">MOTION</span>
+                </div>
+              </div>
+              <!-- Bell Icon Notification Alert -->
+              <div class="alarm-bell-container" id="alarm-bell">
+                <svg class="bell-icon" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/>
+                </svg>
+                <div class="bell-wave"></div>
+              </div>
+            </div>
+          </div>
+          <div class="project-info-panel glass-card">
+            <span class="card-badge">03 // IoT / Hardware</span>
+            <h2>Guardian Sense</h2>
+            <p class="problem-statement"><strong>Problem:</strong> The need for proactive, real-time alerts for environmental changes or security anomalies.</p>
+            <p><strong>Solution:</strong> An IoT sensor integration dashboard collecting real-time alerts. Triggers SMS, Email, and Push notifications upon anomalous environmental inputs.</p>
+            <div class="project-analytics-hook">
+              <strong>Data Analytics Connection:</strong> Applies pattern analysis over temporal sensor streams to filter out recurring false alarms.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact Section (Scroll 80% - 100%) -->
+    <section id="contact" class="overlay-section">
+      <div class="contact-container">
+        <div class="contact-header-block glass-card">
+          <span class="card-badge">Let's Connect</span>
+          <h2>Holographic Workspace Terminal</h2>
+          <p>Have a project idea, question, or looking to collaborate? Reach out through any of the secure endpoints below.</p>
+        </div>
+
+        <!-- Floating Holographic Control Deck -->
+        <div class="holographic-deck glass-card">
+          <div class="deck-overlay"></div>
+          
+          <div class="deck-buttons-grid">
+            
+            <a href="mailto:shejinkalady@gmail.com" class="deck-btn" id="btn-email">
+              <span class="btn-glow"></span>
+              <div class="btn-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                </svg>
+              </div>
+              <div class="btn-info">
+                <span class="lbl">EMAIL ENDPOINT</span>
+                <span class="val">shejinkalady@gmail.com</span>
+              </div>
+            </a>
+
+            <a href="https://linkedin.com/in/mohammed-shejin-k-694a57350" target="_blank" rel="noopener" class="deck-btn" id="btn-linkedin">
+              <span class="btn-glow"></span>
+              <div class="btn-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                </svg>
+              </div>
+              <div class="btn-info">
+                <span class="lbl">LINKEDIN PROFILE</span>
+                <span class="val">/in/mohammed-shejin-k-694a57350</span>
+              </div>
+            </a>
+
+            <a href="https://github.com/shejinkalady" target="_blank" rel="noopener" class="deck-btn" id="btn-github">
+              <span class="btn-glow"></span>
+              <div class="btn-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.577.688.479C19.138 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+                </svg>
+              </div>
+              <div class="btn-info">
+                <span class="lbl">GITHUB REPOSITORY</span>
+                <span class="val">/shejinkalady</span>
+              </div>
+            </a>
+
+            <a href="https://wa.me/918075774490" target="_blank" rel="noopener" class="deck-btn" id="btn-whatsapp">
+              <span class="btn-glow"></span>
+              <div class="btn-icon">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.724-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.45h.007c5.525 0 10.026-4.5 10.029-10.03.002-2.679-1.04-5.195-2.934-7.091a9.923 9.923 0 0 0-7.097-2.924C5.836 2.56 1.334 7.06 1.33 12.593c-.001 1.638.43 3.235 1.25 4.659l-.95 3.473 3.567-.936zm10.744-7.408c-.287-.144-1.702-.84-1.966-.935-.264-.097-.456-.144-.648.144-.192.288-.744.935-.912 1.127-.168.193-.336.216-.624.072-2.115-1.059-3.486-1.95-4.894-4.364-.373-.64.373-.594.1.18 0 .22-.095.49-.17.65-.075.16-.162.27-.247.38-.456.576-.744.936-.888 1.128-.144.192-.288.216-.576.072-1.03-.514-1.74-.912-2.28-1.512-.312-.348-.564-.78-.732-1.248-.168-.468-.192-.864-.072-1.128.12-.264.456-.6.672-.816.216-.216.288-.288.432-.576.144-.288.072-.552-.036-.744-.108-.192-.912-2.208-1.248-3.024-.324-.78-.66-.672-.912-.672h-.768c-.264 0-.696.096-.96.384-.264.288-1.008.984-1.008 2.399h.001c0 2.21 1.608 4.344 1.832 4.64.224.296 3.168 4.839 7.68 6.786 1.072.463 1.908.74 2.56.947 1.08.344 2.064.296 2.84.18.864-.13 1.704-.696 1.944-1.344.24-.648.24-1.2.168-1.344-.072-.144-.264-.216-.552-.36z"/>
+                </svg>
+              </div>
+              <div class="btn-info">
+                <span class="lbl">WHATSAPP CONNECTION</span>
+                <span class="val">+91 8075774490</span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        <footer class="portfolio-footer">
+          <p>&copy; 2026 Mohammed Shejin K. Designed with modern web aesthetics.</p>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Dummy Scroll Container to drive custom scroll height -->
+  <div id="scroll-spacer"></div>
+
+  <!-- Custom Cybernetic HUD Cursor -->
+  <div id="cyber-cursor">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"></div>
+    <span class="cursor-hud-coords" id="cursor-coords">x: 0, y: 0</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
